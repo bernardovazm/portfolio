@@ -5,6 +5,11 @@ import Contact from "@/components/Contact";
 import Experience from "@/components/Experience";
 import Education from "@/components/Education";
 
+export async function generateStaticParams() {
+  const locales = ["en", "pt-BR"];
+  return locales.map((locale) => ({ locale }));
+}
+
 export default async function Home() {
   const repos = await fetchRepos("bernardovazm");
   return (
@@ -17,3 +22,5 @@ export default async function Home() {
     </main>
   );
 }
+
+export const dynamic = "force-static";
