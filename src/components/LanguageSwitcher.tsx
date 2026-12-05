@@ -1,70 +1,41 @@
-"use client";
+import { useLocale, useTranslations } from "next-intl";
+import { routing } from "@/i18n/routing";
 
-import { useState } from "react";
-import { Globe } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
-import { usePathname } from "next/navigation";
+const LABELS = {
+  en: { short: "EN", name: "English" },
+  "pt-BR": { short: "PT", name: "Português" },
+} as const;
 
-export default function LanguageSwitcher() {
-  const [isOpen, setIsOpen] = useState(false);
-  const pathname = usePathname();
-
-  const languages = [
-    { code: "en", name: "English", flag: "🇺🇸" },
-    { code: "pt-BR", name: "Português", flag: "🇧🇷" },
-  ];
-
-  let pathnameLocale = "en";
-  if (pathname.startsWith("/pt-BR")) {
-    pathnameLocale = "pt-BR";
-  }
-
-  const currentLocale = pathnameLocale;
-  const currentLanguage =
-    languages.find((lang) => lang.code === currentLocale) || languages[0];
-
-  const handleLanguageChange = (langCode: string) => {
-    if (langCode !== currentLocale) {
-      const cleanPathname = pathname.replace(/^\/(en|pt-BR)/, "") || "/";
-      const newUrl = `/${langCode}${cleanPathname}`;
-      window.location.href = newUrl;
-    }
-    setIsOpen(false);
-  };
+/**
+ * Plain links: each locale is a separate static page. The current section is kept as the
+ * hash so switching language does not lose the reader's place.
+ */
+export default function LanguageSwitcher({ section }: { readonly section?: string | null }) {
+  const locale = useLocale();
+  const t = useTranslations("navigation");
 
   return (
-    <div className="relative">
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 px-3 py-2 rounded-lg bg-zinc-800/50 hover:bg-zinc-700/50 transition-colors"
-      >
-        <Globe size={16} />
-        <span className="text-sm">{currentLanguage.flag}</span>
-      </button>
-
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            className="absolute top-full mt-2 right-0 bg-zinc-800 border border-zinc-700 rounded-lg shadow-lg overflow-hidden z-50"
+    <div role="group" aria-label={t("language")} className="flex rounded-lg border border-zinc-800 p-0.5 text-xs font-bold">
+      {routing.locales.map((code) => {
+        const current = code === locale;
+        return (
+          <a
+            key={code}
+            href={`/${code}${section ? `#${section}` : ""}`}
+            hrefLang={code}
+            lang={code}
+            aria-current={current ? "true" : undefined}
+            className={`inline-flex h-8 min-w-9 items-center justify-center rounded-md px-2 transition-colors ${
+              current ? "bg-zinc-800 text-teal-300" : "text-zinc-400 hover:text-zinc-100"
+            }`}
           >
-            {languages.map((lang) => (
-              <button
-                key={lang.code}
-                onClick={() => handleLanguageChange(lang.code)}
-                className={`w-full px-4 py-2 text-left hover:bg-zinc-700 transition-colors flex items-center gap-3 ${
-                  currentLocale === lang.code ? "bg-zinc-700" : ""
-                }`}
-              >
-                <span>{lang.flag}</span>
-                <span className="text-sm">{lang.name}</span>
-              </button>
-            ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <abbr title={LABELS[code].name} className="no-underline">
+              {LABELS[code].short}
+            </abbr>
+            <span className="sr-only"> {LABELS[code].name}</span>
+          </a>
+        );
+      })}
     </div>
   );
 }

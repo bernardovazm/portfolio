@@ -1,122 +1,77 @@
-"use client";
+import { Award, ExternalLink as ExternalLinkIcon, GraduationCap, Languages } from "lucide-react";
+import { useFormatter, useTranslations } from "next-intl";
+import ExternalLink from "@/components/ExternalLink";
+import SectionHeading from "@/components/SectionHeading";
+import { certifications, education, parseMonth } from "@/content/profile";
 
-import React from "react";
-import { GraduationCap, Award, ExternalLink } from "lucide-react";
-import { useTranslations } from "next-intl";
+const MONTH_YEAR = { month: "short", year: "numeric", timeZone: "UTC" } as const;
 
-interface EducationItemProps {
-  institution: string;
-  degree: string;
-  period: string;
-  type: "education" | "certification";
-  url?: string;
-}
-
-const EducationItem: React.FC<EducationItemProps> = ({
-  institution,
-  degree,
-  period,
-  type,
-  url,
-}) => {
-  const content = (
-    <div className="mb-6 p-6 bg-zinc-800 rounded-lg shadow-lg hover:bg-zinc-750 transition-colors">
-      <div className="flex items-start gap-3">
-        {type === "education" ? (
-          <GraduationCap className="text-teal-400 mt-1" size={20} />
-        ) : (
-          <Award className="text-teal-400 mt-1" size={20} />
-        )}
-        <div className="flex-1">
-          <h3 className="text-lg font-semibold text-teal-400">{degree}</h3>
-          <p className="text-white opacity-90">{institution}</p>
-          <p className="text-sm opacity-70 mt-1">{period}</p>
-        </div>
-        {url && <ExternalLink className="text-teal-400 opacity-60" size={16} />}
-      </div>
-    </div>
+function SubHeading({ icon: Icon, children }: { icon: typeof Award; children: React.ReactNode }) {
+  return (
+    <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold tracking-wide text-teal-400">
+      <Icon aria-hidden="true" size={18} />
+      {children}
+    </h3>
   );
-
-  if (url) {
-    return (
-      <a href={url} target="_blank" rel="noopener noreferrer" className="block">
-        {content}
-      </a>
-    );
-  }
-
-  return content;
-};
+}
 
 export default function Education() {
   const t = useTranslations("education");
-
-  const education = [
-    {
-      institution: t("degree.institution"),
-      degree: t("degree.title"),
-      period: t("degree.period"),
-      type: "education" as const,
-    },
-    {
-      institution: t("technical.institution"),
-      degree: t("technical.title"),
-      period: t("technical.period"),
-      type: "education" as const,
-    },
-  ];
-
-  const certifications = [
-    {
-      institution: "EF SET",
-      degree: t("certifications.efset"),
-      period: "Mar 2024",
-      type: "certification" as const,
-      url: "https://cert.efset.org/EttSrV",
-    },
-    {
-      institution: "Rocketseat",
-      degree: t("certifications.rocketseat_especializar"),
-      period: "Ago 2023",
-      type: "certification" as const,
-      url: "https://app.rocketseat.com.br/certificates/1956682f-2b1b-42a4-accd-26ce65d39cb0",
-    },
-    {
-      institution: "Rocketseat",
-      degree: t("certifications.rocketseat_fundamentar"),
-      period: "Ago 2023",
-      type: "certification" as const,
-      url: "https://app.rocketseat.com.br/certificates/5c2760a6-0d77-4eff-8467-7fe5abd8f5d5",
-    },
-  ];
+  const format = useFormatter();
 
   return (
-    <section id="education" className="container mx-auto py-20 px-4">
-      <h2 className="text-3xl font-bold mb-8 text-center">{t("title")}</h2>
+    <section id="education" aria-labelledby="education-title" className="mx-auto max-w-6xl px-4 py-20 sm:py-24">
+      <SectionHeading id="education-title" title={t("title")} />
+      <div className="mx-auto max-w-3xl space-y-10">
+        <div>
+          <SubHeading icon={GraduationCap}>{t("academic")}</SubHeading>
+          <ul className="space-y-4">
+            {education.map(({ id, start, end }) => (
+              <li key={id} className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-6">
+                <p className="text-lg font-semibold text-zinc-50">{t(`${id}.title`)}</p>
+                <p className="mt-1 text-zinc-300">{t(`${id}.institution`)}</p>
+                <p className="mt-1 text-sm text-zinc-400 tabular-nums">
+                  <time dateTime={start}>{start}</time> – <time dateTime={end}>{end}</time>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-      <div className="max-w-3xl mx-auto">
-        <h3 className="text-xl font-semibold mb-4 text-teal-400">
-          {t("education_section")}
-        </h3>
-        {education.map((edu) => (
-          <EducationItem key={`${edu.institution}-${edu.degree}`} {...edu} />
-        ))}
+        <div>
+          <SubHeading icon={Award}>{t("certifications.title")}</SubHeading>
+          <ul className="space-y-4">
+            {certifications.map(({ id, issuer, date, url }) => (
+              <li key={id}>
+                <ExternalLink
+                  href={url}
+                  className="group flex items-start justify-between gap-4 rounded-xl border border-zinc-800 bg-zinc-900/60 p-6 transition-colors hover:border-teal-500/50 hover:bg-zinc-900"
+                >
+                  <span>
+                    <span className="block text-lg font-semibold text-zinc-50 group-hover:text-teal-300">
+                      {t(`certifications.items.${id}`)}
+                    </span>
+                    <span className="mt-1 block text-sm text-zinc-400">
+                      {issuer} · <time dateTime={date}>{format.dateTime(parseMonth(date), MONTH_YEAR)}</time>
+                    </span>
+                  </span>
+                  <ExternalLinkIcon
+                    aria-hidden="true"
+                    size={18}
+                    className="mt-1 shrink-0 text-zinc-500 transition-colors group-hover:text-teal-300"
+                  />
+                </ExternalLink>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-        <h3 className="text-xl font-semibold mb-4 mt-8 text-teal-400">
-          {t("certifications.title")}
-        </h3>
-        {certifications.map((cert) => (
-          <EducationItem key={`${cert.institution}-${cert.degree}`} {...cert} />
-        ))}
-
-        <div className="mt-8 p-6 bg-zinc-800 rounded-lg">
-          <h4 className="font-semibold mb-2 text-teal-400">
-            {t("languages.title")}
-          </h4>
-          <div className="flex gap-4 text-sm">
-            <span>{t("languages.portuguese")}</span>
-            <span>{t("languages.english")}</span>
-          </div>
+        <div>
+          <SubHeading icon={Languages}>{t("languages.title")}</SubHeading>
+          <ul className="flex flex-col gap-2 rounded-xl border border-zinc-800 bg-zinc-900/60 p-6 text-zinc-300 sm:flex-row sm:gap-8">
+            <li>{t("languages.portuguese")}</li>
+            <li>{t("languages.english")}</li>
+          </ul>
         </div>
       </div>
     </section>

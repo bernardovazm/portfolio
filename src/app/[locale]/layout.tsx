@@ -1,57 +1,91 @@
-import type { Metadata } from "next";
-import { Nunito } from "next/font/google";
-import NavBar from "@/components/NavBar";
+import type { Metadata, Viewport } from "next";
+import { notFound } from "next/navigation";
+import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import Footer from "@/components/Footer";
-import GoToTop from "@/components/GoToTop";
-import SmoothScrollProvider from "@/components/SmoothScrollProvider";
-import { NextIntlClientProvider } from "next-intl";
-import { getMessages } from "next-intl/server";
-import { routing } from "@/i18n/routing";
+import NavBar from "@/components/NavBar";
+import ViewCounter from "@/components/ViewCounter";
+import { siteConfig } from "@/config/site";
+import { ogLocales, routing } from "@/i18n/routing";
+import { nunito } from "../fonts";
 
-const nunito = Nunito({ subsets: ["latin"], variable: "--font-main" });
+type Props = {
+  readonly children: React.ReactNode;
+  readonly params: Promise<{ locale: string }>;
+};
+
+/** Namespaces read by client components; the rest of the catalog stays on the server. */
+const CLIENT_NAMESPACES = ["common", "navigation", "projects", "contact"] as const;
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export const metadata: Metadata = {
-  title: "Bernardo Vaz - Fullstack Developer",
-  description: "Fullstack developer who loves building tools that help people.",
-  icons: [
-    {
-      rel: "icon",
-      url: "/code-icon.svg",
-      media: "(prefers-color-scheme: dark)",
-    },
-    {
-      rel: "icon",
-      url: "/code-icon-light.svg",
-      media: "(prefers-color-scheme: light)",
-    },
-  ],
+export const viewport: Viewport = {
+  themeColor: "#09090b",
+  colorScheme: "dark",
 };
 
-export default async function LocaleLayout({
-  children,
-  params,
-}: {
-  readonly children: React.ReactNode;
-  readonly params: Promise<{ locale: string }>;
-}) {
+export async function generateMetadata({ params }: Omit<Props, "children">): Promise<Metadata> {
   const { locale } = await params;
-  const messages = await getMessages({ locale });
+  if (!hasLocale(routing.locales, locale)) return {};
+
+  const t = await getTranslations({ locale, namespace: "metadata" });
+  const title = t("title", { name: siteConfig.name });
+  const description = t("description");
+  const languages = Object.fromEntries(routing.locales.map((l) => [l, `/${l}`]));
+
+  return {
+    metadataBase: new URL(siteConfig.url),
+    title,
+    description,
+    applicationName: siteConfig.name,
+    authors: [{ name: siteConfig.name, url: siteConfig.url }],
+    creator: siteConfig.name,
+    alternates: {
+      canonical: `/${locale}`,
+      languages: { ...languages, "x-default": `/${routing.defaultLocale}` },
+    },
+    openGraph: {
+      type: "website",
+      url: `/${locale}`,
+      siteName: siteConfig.name,
+      title,
+      description,
+      locale: ogLocales[locale],
+      alternateLocale: routing.locales.filter((l) => l !== locale).map((l) => ogLocales[l]),
+      images: [{ url: `/${locale}/og.png`, width: 1200, height: 630, alt: title }],
+    },
+    twitter: { card: "summary_large_image", title, description, images: [`/${locale}/og.png`] },
+    formatDetection: { telephone: false, email: false, address: false },
+  };
+}
+
+export default async function LocaleLayout({ children, params }: Props) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+  setRequestLocale(locale);
+
+  const [messages, t] = await Promise.all([getMessages(), getTranslations("common")]);
+  const clientMessages = Object.fromEntries(CLIENT_NAMESPACES.map((ns) => [ns, messages[ns]]));
 
   return (
-    <html lang={locale} className="scroll-smooth">
-      <body className={`${nunito.className} text-zinc-100 bg-zinc-950`}>
-        <NextIntlClientProvider messages={messages}>
-          <SmoothScrollProvider>
-            <NavBar />
-            {children}
-            <Footer />
-            <GoToTop />
-          </SmoothScrollProvider>
+    <html lang={locale} className={nunito.variable}>
+      <body>
+        <a
+          href="#main"
+          className="sr-only rounded-md bg-teal-400 px-4 py-2 font-semibold text-zinc-950 focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60]"
+        >
+          {t("skipToContent")}
+        </a>
+        <NextIntlClientProvider messages={clientMessages}>
+          <NavBar />
+          {children}
         </NextIntlClientProvider>
+        <Footer />
+        <ViewCounter />
       </body>
     </html>
   );

@@ -1,102 +1,129 @@
 {
+  "metadata": {
+    "title": "{name} · Desenvolvedor Full Stack",
+    "description": "Desenvolvedor full stack em Belo Horizonte, trabalhando com React, TypeScript, Node.js e .NET. Experiência, formação e projetos open source."
+  },
+  "common": {
+    "skipToContent": "Pular para o conteúdo",
+    "opensInNewTab": "(abre em uma nova aba)"
+  },
   "navigation": {
+    "label": "Principal",
     "experience": "Experiência",
     "education": "Formação",
     "projects": "Projetos",
-    "contact": "Contato"
+    "contact": "Contato",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu",
+    "language": "Idioma",
+    "backToTop": "Voltar ao topo"
   },
   "hero": {
-    "title": "Desenvolvimento Full Stack",
+    "role": "Desenvolvedor Full Stack",
     "description": "Apaixonado por criar soluções inovadoras. Formado em Sistemas de Informação. Colaborando no desenvolvimento de projetos impactantes em uma empresa com foco na qualidade.",
-    "skills": {
-      "react": "React",
-      "typescript": "TypeScript",
-      "nodejs": "Node.js",
-      "javascript": "JavaScript",
-      "nextjs": "Next.js",
-      "tailwind": "Tailwind CSS",
-      "csharp": "C#",
-      "dotnet": ".NET",
-      "python": "Python",
-      "mysql": "MySQL"
-    }
+    "skillsLabel": "Tecnologias com que trabalho",
+    "viewProjects": "Ver projetos",
+    "getInTouch": "Entrar em contato",
+    "scrollHint": "Ir para experiência"
   },
   "experience": {
     "title": "Experiência Profissional",
+    "present": "Presente",
+    "skillsLabel": "Competências",
     "jobs": {
       "attime": {
         "title": "Analista de Sistemas",
-        "company": "AtTime",
-        "period": "Fev 2025 - Presente",
         "location": "Belo Horizonte, MG, Brasil · Híbrido",
-        "description": "Solução ERP Star para o mercado de seguradoras com tecnologia .NET, responsável por analisar requisitos, realizar testes funcionais, projetar e implementar melhorias e colaborar com diferentes áreas para garantir a integração e eficiência dos processos."
+        "description": "Solução ERP Star para o mercado de seguradoras com tecnologia .NET, responsável por analisar requisitos, realizar testes funcionais, projetar e implementar melhorias e colaborar com diferentes áreas para garantir a integração e eficiência dos processos.",
+        "skills": [
+          ".NET",
+          "C#",
+          "SQL"
+        ]
       },
       "teknisa": {
         "title": "Desenvolvedor Full Stack",
-        "company": "Teknisa",
-        "period": "Jul 2024 - Fev 2025",
         "location": "Belo Horizonte, MG, Brasil · Híbrido",
-        "description": "Desenvolvimento e manutenção de sistemas integrados focados no setor de alimentação, resolução de bugs, execução de testes de funcionalidade, gerenciamento de dependências, criação de relatórios e participação em reuniões para melhoria contínua de produtos."
+        "description": "Desenvolvimento e manutenção de sistemas integrados focados no setor de alimentação, resolução de bugs, execução de testes de funcionalidade, gerenciamento de dependências, criação de relatórios e participação em reuniões para melhoria contínua de produtos.",
+        "skills": [
+          "TypeScript",
+          "Vue.js",
+          "PHP",
+          "SQL",
+          "SASS",
+          "BIRT",
+          "GitLab",
+          "Scrum"
+        ]
       },
       "outlier": {
         "title": "Instrutor de IA Generativa",
-        "company": "Outlier",
-        "period": "Mai 2024 - Dez 2024",
         "location": "Remoto",
-        "description": "Tarefas relacionadas ao treinamento de IAs Generativas: criação de prompts com diferentes níveis de complexidade e variedade de tópicos, análise de dados e verificação de fatos."
+        "description": "Tarefas relacionadas ao treinamento de IAs Generativas: criação de prompts com diferentes níveis de complexidade e variedade de tópicos, análise de dados e verificação de fatos.",
+        "skills": [
+          "IA Generativa",
+          "Machine Learning",
+          "Análise de Dados"
+        ]
       },
       "teamhub": {
         "title": "Desenvolvedor Front-end",
-        "company": "TeamHub",
-        "period": "Jan 2021 - Jan 2022",
         "location": "Belo Horizonte, MG, Brasil · Remoto",
-        "description": "Desenvolvimento web com foco na criação e implementação de novos produtos voltados para a gestão da cultura organizacional, utilizando React, TypeScript, Next e Node como principais tecnologias."
+        "description": "Desenvolvimento web com foco na criação e implementação de novos produtos voltados para a gestão da cultura organizacional, utilizando React, TypeScript, Next e Node como principais tecnologias.",
+        "skills": [
+          "React",
+          "TypeScript",
+          "JavaScript",
+          "Node.js",
+          "APIs REST",
+          "Git"
+        ]
       }
     }
   },
   "education": {
     "title": "Formação",
-    "education_section": "Educação",
+    "academic": "Acadêmica",
     "degree": {
       "title": "Bacharelado em Sistemas de Informação",
-      "institution": "Cruzeiro do Sul Virtual",
-      "period": "2020 - 2023"
+      "institution": "Cruzeiro do Sul Virtual"
     },
     "technical": {
       "title": "Técnico em Informática",
-      "institution": "COTEMIG - Colégio e Faculdade",
-      "period": "2017 - 2018"
-    },
-    "languages": {
-      "title": "Idiomas",
-      "portuguese": "Português: Fluente - Nativo",
-      "english": "Inglês: Avançado - Certificação C2 EF SET"
+      "institution": "COTEMIG - Colégio e Faculdade"
     },
     "certifications": {
       "title": "Licenças e Certificações",
-      "efset": "Certificado EF SET de Inglês 72/100 (C2 Proficiente)",
-      "rocketseat_discover": "Rocketseat – Discover",
-      "rocketseat_conectar": "Rocketseat – Conectar",
-      "rocketseat_especializar": "Rocketseat – Especializar",
-      "rocketseat_fundamentar": "Rocketseat – Fundamentar",
-      "branas": "branas.io – Aprenda a Programar com JS, HTML e CSS",
-      "alura_aprendizagem": "Alura – Formação Aprendizagem",
-      "alura_react": "Alura – Formação React JS",
-      "balta_node": "balta.io – Criando APIs com Node",
-      "balta_react": "balta.io – Criando um App com React, TypeScript, Hooks, Context e Forms"
+      "viewCredential": "Ver credencial",
+      "items": {
+        "efset": "Certificado EF SET de Inglês 72/100 (C2 Proficiente)",
+        "rocketseat_especializar": "Rocketseat – Especializar",
+        "rocketseat_fundamentar": "Rocketseat – Fundamentar"
+      }
+    },
+    "languages": {
+      "title": "Idiomas",
+      "portuguese": "Português: Nativo",
+      "english": "Inglês: Avançado (C2, EF SET)"
     }
   },
   "projects": {
     "title": "Projetos",
-    "subtitle": "Projetos no GitHub",
-    "viewMore": "Ver mais",
-    "searchPlaceholder": "Buscar projeto…",
-    "filters": {
-      "all": "Todos",
-      "react": "React",
-      "nodejs": "Node.js",
-      "typescript": "TypeScript"
-    }
+    "subtitle": "Repositórios públicos no GitHub, dos atualizados mais recentemente aos mais antigos.",
+    "searchLabel": "Buscar projetos",
+    "searchPlaceholder": "Busque por nome, tópico ou linguagem…",
+    "languageLabel": "Linguagem",
+    "allLanguages": "Todas as linguagens",
+    "results": "{count, plural, =0 {Nenhum projeto encontrado} one {# projeto} other {# projetos}}",
+    "showAll": "Ver todos ({count})",
+    "showLess": "Ver menos",
+    "clearFilters": "Limpar filtros",
+    "empty": "Nenhum projeto corresponde à busca.",
+    "unavailable": "Não foi possível carregar os projetos agora.",
+    "viewOnGitHub": "Ver todos no GitHub",
+    "liveDemo": "Demo",
+    "stars": "{count, plural, one {# estrela} other {# estrelas}}",
+    "updated": "Atualizado em {date}"
   },
   "contact": {
     "title": "Contato",
@@ -106,7 +133,9 @@
       "email": "Email",
       "subject": "Assunto",
       "message": "Mensagem",
-      "send": "Enviar Mensagem"
+      "send": "Enviar mensagem",
+      "hint": "Abre seu app de email com a mensagem pronta para enviar.",
+      "body": "{message}\n\n—\n{name}\n{email}"
     },
     "links": {
       "github": "GitHub",
@@ -116,6 +145,12 @@
     }
   },
   "footer": {
-    "madeWith": "Feito com Next.js por Bernardo Vaz."
+    "builtWith": "Feito com Next.js",
+    "source": "Código-fonte"
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "description": "A página que você procura não existe ou foi movida.",
+    "back": "Voltar ao início"
   }
 }
