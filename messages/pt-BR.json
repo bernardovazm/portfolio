@@ -22,8 +22,7 @@
     "role": "Desenvolvedor Full Stack",
     "description": "Apaixonado por criar soluções inovadoras. Formado em Sistemas de Informação. Colaborando no desenvolvimento de projetos impactantes em uma empresa com foco na qualidade.",
     "skillsLabel": "Tecnologias com que trabalho",
-    "viewProjects": "Ver projetos",
-    "getInTouch": "Entrar em contato",
+    "showAllSkills": "Mostrar todas as tecnologias",
     "scrollHint": "Ir para experiência"
   },
   "experience": {

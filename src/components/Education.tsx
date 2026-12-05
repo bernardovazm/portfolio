@@ -1,17 +1,20 @@
-import { Award, ExternalLink as ExternalLinkIcon, GraduationCap, Languages } from "lucide-react";
+import { Award, ExternalLink as ExternalLinkIcon, GraduationCap } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import ExternalLink from "@/components/ExternalLink";
+import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import { certifications, education, parseMonth } from "@/content/profile";
 
 const MONTH_YEAR = { month: "short", year: "numeric", timeZone: "UTC" } as const;
+const CARD = "flex items-start gap-3 rounded-lg bg-zinc-800 p-6 shadow-lg";
 
-function SubHeading({ icon: Icon, children }: { icon: typeof Award; children: React.ReactNode }) {
+function CardBody({ title, subtitle, children }: { title: string; subtitle: string; children: React.ReactNode }) {
   return (
-    <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold tracking-wide text-teal-400">
-      <Icon aria-hidden="true" size={18} />
-      {children}
-    </h3>
+    <span className="min-w-0 flex-1">
+      <span className="block text-lg font-semibold text-teal-400">{title}</span>
+      <span className="block text-white opacity-90">{subtitle}</span>
+      <span className="mt-1 block text-sm opacity-70">{children}</span>
+    </span>
   );
 }
 
@@ -20,59 +23,51 @@ export default function Education() {
   const format = useFormatter();
 
   return (
-    <section id="education" aria-labelledby="education-title" className="mx-auto max-w-6xl px-4 py-20 sm:py-24">
+    <section id="education" aria-labelledby="education-title" className="mx-auto max-w-6xl px-4 py-20">
       <SectionHeading id="education-title" title={t("title")} />
-      <div className="mx-auto max-w-3xl space-y-10">
-        <div>
-          <SubHeading icon={GraduationCap}>{t("academic")}</SubHeading>
-          <ul className="space-y-4">
-            {education.map(({ id, start, end }) => (
-              <li key={id} className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-6">
-                <p className="text-lg font-semibold text-zinc-50">{t(`${id}.title`)}</p>
-                <p className="mt-1 text-zinc-300">{t(`${id}.institution`)}</p>
-                <p className="mt-1 text-sm text-zinc-400 tabular-nums">
+      <div className="mx-auto max-w-3xl">
+        <h3 className="mb-4 text-xl font-semibold text-teal-400">{t("academic")}</h3>
+        <ul className="space-y-6">
+          {education.map(({ id, start, end }) => (
+            <li key={id}>
+              <Reveal className={CARD}>
+                <GraduationCap aria-hidden="true" size={20} className="mt-1 shrink-0 text-teal-400" />
+                <CardBody title={t(`${id}.title`)} subtitle={t(`${id}.institution`)}>
                   <time dateTime={start}>{start}</time> – <time dateTime={end}>{end}</time>
-                </p>
-              </li>
-            ))}
-          </ul>
-        </div>
+                </CardBody>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
 
-        <div>
-          <SubHeading icon={Award}>{t("certifications.title")}</SubHeading>
-          <ul className="space-y-4">
-            {certifications.map(({ id, issuer, date, url }) => (
-              <li key={id}>
-                <ExternalLink
-                  href={url}
-                  className="group flex items-start justify-between gap-4 rounded-xl border border-zinc-800 bg-zinc-900/60 p-6 transition-colors hover:border-teal-500/50 hover:bg-zinc-900"
-                >
-                  <span>
-                    <span className="block text-lg font-semibold text-zinc-50 group-hover:text-teal-300">
-                      {t(`certifications.items.${id}`)}
-                    </span>
-                    <span className="mt-1 block text-sm text-zinc-400">
-                      {issuer} · <time dateTime={date}>{format.dateTime(parseMonth(date), MONTH_YEAR)}</time>
-                    </span>
-                  </span>
+        <h3 className="mt-10 mb-4 text-xl font-semibold text-teal-400">{t("certifications.title")}</h3>
+        <ul className="space-y-6">
+          {certifications.map(({ id, issuer, date, url }) => (
+            <li key={id}>
+              <Reveal>
+                <ExternalLink href={url} className={`${CARD} group transition-colors hover:bg-zinc-700/70`}>
+                  <Award aria-hidden="true" size={20} className="mt-1 shrink-0 text-teal-400" />
+                  <CardBody title={t(`certifications.items.${id}`)} subtitle={issuer}>
+                    <time dateTime={date}>{format.dateTime(parseMonth(date), MONTH_YEAR)}</time>
+                  </CardBody>
                   <ExternalLinkIcon
                     aria-hidden="true"
-                    size={18}
-                    className="mt-1 shrink-0 text-zinc-500 transition-colors group-hover:text-teal-300"
+                    size={16}
+                    className="mt-1.5 shrink-0 text-teal-400 opacity-60 transition-opacity group-hover:opacity-100"
                   />
                 </ExternalLink>
-              </li>
-            ))}
-          </ul>
-        </div>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
 
-        <div>
-          <SubHeading icon={Languages}>{t("languages.title")}</SubHeading>
-          <ul className="flex flex-col gap-2 rounded-xl border border-zinc-800 bg-zinc-900/60 p-6 text-zinc-300 sm:flex-row sm:gap-8">
+        <Reveal className="mt-10 rounded-lg bg-zinc-800 p-6">
+          <h3 className="mb-2 font-semibold text-teal-400">{t("languages.title")}</h3>
+          <ul className="flex flex-col gap-x-4 gap-y-1 text-sm sm:flex-row">
             <li>{t("languages.portuguese")}</li>
             <li>{t("languages.english")}</li>
           </ul>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

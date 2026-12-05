@@ -54,9 +54,13 @@ export default function RepoCover({
           referrerPolicy="no-referrer"
           onLoad={() => setStatus("loaded")}
           onError={() => setStatus("error")}
-          className={`absolute inset-0 size-full object-cover transition-[opacity,scale] duration-500 group-hover:scale-[1.03] ${status === "loaded" ? "opacity-100" : "opacity-0"}`}
+          className={`absolute inset-0 size-full object-cover transition-[opacity,scale] duration-500 group-hover:scale-[1.05] ${status === "loaded" ? "opacity-100" : "opacity-0"}`}
         />
       )}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-linear-to-t from-zinc-900/60 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+      />
     </div>
   );
 }

@@ -17,18 +17,21 @@ import { TbBrandCSharp } from "react-icons/tb";
  * the same ids; dates are "YYYY-MM" and formatted per locale at render time.
  */
 
+/** Hero skills, in display order; the first three are shown until the list is expanded. */
 export const skills: ReadonlyArray<{ name: string; icon: IconType }> = [
   { name: "React", icon: SiReact },
   { name: "TypeScript", icon: SiTypescript },
   { name: "Node.js", icon: SiNodedotjs },
-  { name: "Next.js", icon: SiNextdotjs },
   { name: "JavaScript", icon: SiJavascript },
+  { name: "Next.js", icon: SiNextdotjs },
   { name: "Tailwind CSS", icon: SiTailwindcss },
   { name: "C#", icon: TbBrandCSharp },
   { name: ".NET", icon: SiDotnet },
   { name: "Python", icon: SiPython },
   { name: "MySQL", icon: SiMysql },
 ];
+
+export const MAIN_SKILLS_COUNT = 3;
 
 export const experience = [
   { id: "attime", company: "AtTime", start: "2025-02", end: null },

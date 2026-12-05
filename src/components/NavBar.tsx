@@ -1,6 +1,7 @@
 "use client";
 
 import { Code, Menu, X } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
@@ -46,7 +47,7 @@ function useActiveSection() {
   return active;
 }
 
-function useScrolled(threshold = 8) {
+function useScrolled(threshold = 50) {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > threshold);
@@ -96,35 +97,49 @@ export default function NavBar() {
     };
   }, [open]);
 
-  const solid = scrolled || open;
-
   return (
     <header
       ref={headerRef}
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
-        solid ? "border-zinc-800/80 bg-zinc-950/85 backdrop-blur-md" : "border-transparent"
+      className={`fixed inset-x-0 top-0 z-50 border-b backdrop-blur-md transition-colors duration-300 ${
+        scrolled || open ? "border-zinc-800 bg-zinc-950/70" : "border-transparent"
       }`}
     >
-      <nav aria-label={t("label")} className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
-        <a href="#top" className="flex items-center gap-2 rounded-md font-bold text-teal-400">
-          <Code aria-hidden="true" size={22} />
-          <span className="text-zinc-50">{siteConfig.name}</span>
+      <nav
+        aria-label={t("label")}
+        className={`mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 transition-[padding] duration-300 ease-in-out ${
+          scrolled ? "py-4" : "py-5"
+        }`}
+      >
+        <a
+          href="#top"
+          className={`flex items-center gap-2 rounded-md font-bold transition-all duration-300 ease-in-out ${
+            scrolled ? "text-lg text-white" : "text-xl text-teal-400"
+          }`}
+        >
+          <Code aria-hidden="true" size={scrolled ? 20 : 24} className="transition-all duration-300" />
+          <span>{siteConfig.name}</span>
         </a>
 
         <div className="hidden items-center gap-6 sm:flex">
-          <ul className="flex gap-1 text-sm font-medium">
+          <ul className="flex gap-5 text-sm">
             {SECTIONS.map((id) => (
               <li key={id}>
                 <a
                   href={`#${id}`}
                   aria-current={active === id ? "true" : undefined}
-                  className={`relative inline-flex h-9 items-center rounded-md px-3 transition-colors after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:rounded-full after:bg-teal-400 after:transition-transform after:duration-300 ${
-                    active === id
-                      ? "text-teal-300 after:scale-x-100"
-                      : "text-zinc-300 after:scale-x-0 hover:text-zinc-50"
+                  className={`relative inline-flex h-9 items-center px-0.5 transition-colors duration-200 hover:text-teal-400 ${
+                    active === id ? "text-teal-400" : "text-white"
                   }`}
                 >
                   {t(id)}
+                  {active === id && (
+                    <motion.span
+                      layoutId="nav-active-section"
+                      aria-hidden="true"
+                      className="absolute inset-x-0 bottom-1 h-0.5 bg-teal-400"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    />
+                  )}
                 </a>
               </li>
             ))}
@@ -135,7 +150,7 @@ export default function NavBar() {
         <button
           ref={toggleRef}
           type="button"
-          className="inline-flex size-11 items-center justify-center rounded-md text-zinc-200 sm:hidden"
+          className="-my-2 inline-flex size-11 items-center justify-center rounded-md text-zinc-200 sm:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? t("closeMenu") : t("openMenu")}
@@ -145,27 +160,38 @@ export default function NavBar() {
         </button>
       </nav>
 
-      <div id="mobile-menu" hidden={!open} className="border-t border-zinc-800 bg-zinc-950 sm:hidden">
-        <ul className="mx-auto max-w-6xl px-2 py-2">
-          {SECTIONS.map((id) => (
-            <li key={id}>
-              <a
-                href={`#${id}`}
-                aria-current={active === id ? "true" : undefined}
-                onClick={() => setOpen(false)}
-                className={`flex h-12 items-center rounded-md px-3 font-medium ${
-                  active === id ? "text-teal-300" : "text-zinc-200"
-                }`}
-              >
-                {t(id)}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <div className="flex justify-center border-t border-zinc-800 px-4 py-3">
-          <LanguageSwitcher section={active} />
-        </div>
-      </div>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="mobile-menu"
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className="border-t border-zinc-800 bg-zinc-900 sm:hidden"
+          >
+            <ul>
+              {SECTIONS.map((id) => (
+                <li key={id} className="border-b border-zinc-800">
+                  <a
+                    href={`#${id}`}
+                    aria-current={active === id ? "true" : undefined}
+                    onClick={() => setOpen(false)}
+                    className={`flex h-14 items-center px-4 transition-colors duration-200 ${
+                      active === id ? "text-teal-400" : "text-zinc-100"
+                    }`}
+                  >
+                    {t(id)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div className="flex justify-center p-4">
+              <LanguageSwitcher section={active} />
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

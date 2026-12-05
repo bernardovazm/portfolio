@@ -1,6 +1,7 @@
 "use client";
 
 import { Search } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { useDeferredValue, useEffect, useId, useMemo, useRef, useState } from "react";
 import RepoCard from "@/components/RepoCard";
@@ -100,18 +101,34 @@ export default function RepoExplorer({ repos }: { readonly repos: readonly Repo[
           <button
             type="button"
             onClick={clear}
-            className="mt-4 inline-flex h-10 items-center rounded-lg border border-zinc-700 px-4 text-sm font-semibold transition-colors hover:border-zinc-500 hover:bg-zinc-900"
+            className="mt-4 inline-flex h-10 items-center rounded-lg bg-teal-500/20 px-4 text-sm font-semibold text-zinc-100 transition-colors hover:bg-teal-500/30"
           >
             {t("clearFilters")}
           </button>
         </div>
       ) : (
-        <ul ref={listRef} id={`${id}-list`} className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {visible.map((repo) => (
-            <li key={repo.id}>
-              <RepoCard repo={repo} />
-            </li>
-          ))}
+        <ul ref={listRef} id={`${id}-list`} className="relative grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <AnimatePresence mode="popLayout">
+            {visible.map((repo, index) => (
+              <motion.li
+                key={repo.id}
+                layout
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                viewport={{ once: true, margin: "0px 0px -5% 0px" }}
+                transition={{
+                  duration: 0.4,
+                  ease: [0.22, 1, 0.36, 1],
+                  delay: (index % 3) * 0.08,
+                  layout: { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
+                }}
+                data-reveal=""
+              >
+                <RepoCard repo={repo} />
+              </motion.li>
+            ))}
+          </AnimatePresence>
         </ul>
       )}
 
@@ -122,7 +139,7 @@ export default function RepoExplorer({ repos }: { readonly repos: readonly Repo[
             aria-expanded={expanded}
             aria-controls={`${id}-list`}
             onClick={toggleExpanded}
-            className="inline-flex h-11 items-center rounded-lg border border-zinc-700 px-5 font-semibold transition-colors hover:border-zinc-500 hover:bg-zinc-900"
+            className="inline-flex h-12 items-center rounded-lg bg-teal-500/20 px-6 font-semibold text-zinc-100 transition-colors hover:bg-teal-500/30"
           >
             {expanded ? t("showLess") : t("showAll", { count: matches.length })}
           </button>

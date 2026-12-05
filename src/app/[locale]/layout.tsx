@@ -4,6 +4,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import Footer from "@/components/Footer";
 import NavBar from "@/components/NavBar";
+import SmoothScroll from "@/components/SmoothScroll";
 import ViewCounter from "@/components/ViewCounter";
 import { siteConfig } from "@/config/site";
 import { ogLocales, routing } from "@/i18n/routing";
@@ -16,6 +17,9 @@ type Props = {
 
 /** Namespaces read by client components; the rest of the catalog stays on the server. */
 const CLIENT_NAMESPACES = ["common", "navigation", "projects", "contact"] as const;
+
+/** Scroll reveals start hidden in the server HTML; without JavaScript nothing would show them. */
+const NO_SCRIPT_CSS = "[data-reveal]{opacity:1!important;transform:none!important}";
 
 export const dynamicParams = false;
 
@@ -85,7 +89,11 @@ export default async function LocaleLayout({ children, params }: Props) {
           {children}
         </NextIntlClientProvider>
         <Footer />
+        <SmoothScroll />
         <ViewCounter />
+        <noscript>
+          <style>{NO_SCRIPT_CSS}</style>
+        </noscript>
       </body>
     </html>
   );
