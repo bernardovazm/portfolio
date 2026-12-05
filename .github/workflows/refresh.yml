@@ -1,0 +1,36 @@
+name: Refresh deployment
+
+# The site is a static snapshot of GitHub data taken at build time. A weekly rebuild keeps
+# the projects grid (and the footer year) current without a push. Requires a Vercel Deploy
+# Hook URL stored as the VERCEL_DEPLOY_HOOK_URL repository secret; skipped when absent.
+
+on:
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Trigger Vercel deploy hook
+        env:
+          HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$HOOK_URL" ]; then
+            echo "VERCEL_DEPLOY_HOOK_URL is not set; skipping."
+            exit 0
+          fi
+          curl --fail --silent --show-error -X POST "$HOOK_URL" > /dev/null
+
+      # GitHub disables scheduled workflows in public repos after 60 days without repository
+      # activity, which is exactly when this refresh matters. Re-enabling through the API
+      # resets that timer.
+      - name: Keep schedule alive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/refresh.yml/enable"
